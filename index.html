@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building a calmer trip app. | Chill Traveling</title><meta name="description" content="Chill Traveling is growing from guides into a trip preparation app for packing, planning, places and outfits.">
+<link rel="icon" href="assets/logo-transparent.png"><style>
+:root{
+--navy:#0e2a47;--navy2:#12365c;--gold:#a9834a;--goldlight:#d8b473;
+--cream:#fbf8f3;--sand:#f3ead9;--line:#eadfc9;--ink:#31465e;--muted:#66788d;
+--shadow:0 24px 60px rgba(14,42,71,.14);--radius:22px
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%;display:block}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.32em;text-transform:uppercase;text-align:center}
+h1,h2,h3{color:var(--navy);line-height:1.12;margin:0}
+h2{font-size:clamp(34px,4.4vw,54px);letter-spacing:-.035em;text-align:center}
+.lead{max-width:760px;margin:18px auto 0;text-align:center;color:var(--muted);font-size:18px}
+section{padding:88px 0}
+header{background:rgba(251,248,243,.97);border-bottom:1px solid var(--line);padding:24px 0 18px;text-align:center}
+.logo{width:min(302px,76vw);margin:0 auto}
+nav{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:18px}
+nav a{text-decoration:none;color:var(--navy);font-weight:750;font-size:15px;padding:8px 15px;border-radius:999px}
+nav a.active{background:var(--sand)}nav a:hover{background:var(--sand)}
+.hero{position:relative;isolation:isolate;color:#fff;text-align:center;padding:118px 24px 168px;overflow:hidden;background:var(--navy)}
+.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:url("assets/hero-airport-navy.webp") center 42%/cover}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(14,42,71,.48),rgba(14,42,71,.78) 62%,rgba(14,42,71,.92))}
+.hero .eyebrow{color:var(--goldlight)}
+.hero h1{color:#fff;font-size:clamp(52px,7.6vw,92px);letter-spacing:-.045em;max-width:980px;margin:20px auto 22px}
+.hero h1 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:500;color:var(--goldlight);letter-spacing:-.02em}
+.hero p{max-width:740px;margin:0 auto;font-size:clamp(17px,2vw,21px);color:#f4eee3}
+.actions{margin-top:36px;display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 26px;border-radius:999px;text-decoration:none;font-size:13px;font-weight:850;letter-spacing:.13em;text-transform:uppercase;transition:transform .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px)}.btn.gold{background:var(--goldlight);color:var(--navy);box-shadow:0 14px 34px rgba(0,0,0,.22)}
+.btn.line{border:1px solid rgba(255,255,255,.86);color:#fff;background:rgba(255,255,255,.04)}
+.btn.navy{background:var(--navy);color:#fff}
+.start{padding-top:0;margin-top:-92px;position:relative;z-index:2}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{background:#fff;border:1px solid rgba(169,131,74,.16);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);text-align:center;display:flex;flex-direction:column}
+.card .photo{overflow:hidden}.card img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .45s ease}.card:hover img{transform:scale(1.035)}
+.card .body{padding:24px 22px 26px;display:flex;flex-direction:column;align-items:center;flex:1}
+.card small{color:var(--gold);font-size:11px;font-weight:850;letter-spacing:.28em;text-transform:uppercase}
+.card h3{font-size:23px;letter-spacing:-.02em;margin:10px 0 8px}.card p{margin:0;color:var(--muted);font-size:15px}
+.card a{margin-top:auto;padding-top:18px;color:var(--navy);font-weight:850;text-decoration:none}.card a:after{content:"  →";color:var(--gold)}
+.section-head{margin-bottom:46px}
+.latest{background:linear-gradient(180deg,var(--cream),#fff)}
+.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.guide{background:var(--cream);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;text-align:center}
+.guide img{width:100%;aspect-ratio:4/3;object-fit:cover}.guide .body{padding:26px}.guide small{color:var(--gold);font-weight:850;letter-spacing:.26em;text-transform:uppercase;font-size:11px}
+.guide h3{font-size:25px;margin:10px 0}.guide p{color:var(--muted);margin:0}.guide a{display:inline-block;margin-top:18px;font-weight:850;color:var(--navy);text-decoration:none}
+.feature{background:var(--sand)}
+.split{display:grid;grid-template-columns:1.02fr .98fr;gap:64px;align-items:center}
+.split.reverse{grid-template-columns:.98fr 1.02fr}
+.split .image{border-radius:28px;overflow:hidden;box-shadow:var(--shadow)}.split .image img{width:100%;height:100%;min-height:520px;object-fit:cover}
+.split .eyebrow,.split h2{text-align:left}.split h2{margin-top:14px}.split p{font-size:18px;color:var(--muted);max-width:560px}.split .btn{margin-top:14px}
+.browse .card{box-shadow:none;background:var(--sand)}
+.promises{background:#fff;border-block:1px solid var(--line)}
+.promise-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:48px}
+.promise{background:var(--sand);border-radius:var(--radius);padding:34px 28px;text-align:center}
+.promise .num{color:var(--gold);font-weight:900;letter-spacing:.28em}.promise h3{font-size:24px;margin:14px 0 8px}.promise p{color:var(--muted);margin:0}
+.about{background:linear-gradient(180deg,var(--cream),var(--sand))}
+footer{background:var(--navy);color:#eef2f7;padding:72px 0 44px;text-align:center}
+footer .flogo{width:min(280px,76vw);margin:0 auto 22px}
+footer .sig{max-width:720px;margin:0 auto 48px;color:#dbe4ee;font-size:18px}
+.foot{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;max-width:980px;margin:auto;text-align:center}
+footer h3{color:var(--goldlight);font-size:12px;letter-spacing:.3em;text-transform:uppercase;margin-bottom:18px}
+footer a,footer span{display:block;color:#eef2f7;text-decoration:none;margin:10px 0}
+.copy{border-top:1px solid rgba(255,255,255,.16);margin-top:52px;padding-top:26px;color:#b9c7d7;font-size:14px}
+@media(max-width:980px){.grid4{grid-template-columns:repeat(2,1fr)}.guide-grid,.promise-grid{grid-template-columns:1fr}.split,.split.reverse{grid-template-columns:1fr;gap:36px}.split .image img{min-height:380px}.foot{grid-template-columns:1fr}}
+@media(max-width:600px){.wrap{width:calc(100% - 32px)}section{padding:64px 0}header{padding-top:18px}.logo{width:min(270px,82vw)}nav{gap:2px}nav a{font-size:13px;padding:7px 9px}.hero{padding:82px 18px 142px}.start{margin-top:-76px}.grid4{grid-template-columns:1fr}.card img{aspect-ratio:4/3}.actions .btn{width:min(100%,340px)}}
+</style></head>
+<body><header>
+  <div class="wrap">
+    <img class="logo" src="assets/logo-transparent.png" alt="Chill Traveling">
+    <nav aria-label="Main navigation">
+      <a class="active" href="https://www.chilltraveling.com/">Home</a>
+      <a href="https://www.chilltraveling.com/pack/">Travel Packing</a>
+      <a href="https://www.chilltraveling.com/plan/">Trip Planning</a>
+      <a href="https://www.chilltraveling.com/destinations/">Travel Destinations</a>
+      <a href="https://www.chilltraveling.com/wear/">Travel Outfits</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="hero"><div class="eyebrow">Travel app in construction</div><h1>Building a calmer trip app.</h1><p>Chill Traveling is growing from guides into a trip preparation app for packing, planning, places and outfits.</p>
+<div class="actions"><a class="btn gold" href="https://www.chilltraveling.com/">Read the guides</a><a class="btn line" href="guides.html">Browse guides</a></div></div>
+<section class="start"><div class="wrap">
+<div class="grid4">
+<article class="card"><div class="photo"><img src="assets/card-packing-45.webp" alt="Travel packing"></div><div class="body"><small>Packing</small><h3>Travel Packing</h3><p>Lists you can check off.</p><a href="travel-packing.html">Open packing</a></div></article>
+<article class="card"><div class="photo"><img src="assets/card-planning-45.webp" alt="Trip planning"></div><div class="body"><small>Planning</small><h3>Trip Planning</h3><p>Dates, routes and airports.</p><a href="trip-planning.html">Open planning</a></div></article>
+<article class="card"><div class="photo"><img src="assets/card-destinations-bright-45.webp" alt="Travel destinations"></div><div class="body"><small>Places</small><h3>Travel Destinations</h3><p>Where to go and when.</p><a href="travel-destinations.html">Open destinations</a></div></article>
+<article class="card"><div class="photo"><img src="assets/card-outfits-45.webp" alt="Travel outfits"></div><div class="body"><small>Outfits</small><h3>Travel Outfits</h3><p>Layers for travel days.</p><a href="travel-outfits.html">Open outfits</a></div></article>
+</div></div></section>
+<section class="feature"><div class="wrap split">
+<div><div class="eyebrow" style="text-align:left">Home</div><h2 style="text-align:left;margin-top:14px">Building a calmer trip app.</h2>
+<p>Chill Traveling is growing from guides into a trip preparation app for packing, planning, places and outfits.</p><p>This page is part of a Chill Traveling cloud mini site. The full guide lives on the main site, with the answer first and the detail after it.</p>
+<a class="btn navy" href="https://www.chilltraveling.com/">Read the guides</a></div>
+<div class="image"><img src="assets/hero-airport-navy.webp" alt="Home"></div>
+</div></section>
+
+<section class="latest"><div class="wrap">
+<div class="section-head"><div class="eyebrow">Latest Guides</div><h2>Start with the answer</h2>
+<p class="lead">Guides becoming a calm trip preparation app, module by module. Read one guide, make one decision, then move to the next step.</p></div>
+<div class="guide-grid">
+<article class="guide"><img src="assets/card-packing-45.webp" alt="Packing list"><div class="body"><small>Travel Packing</small><h3>Packing Lists You Can Check Off</h3><p>Build a bag around what you will really wear and use.</p><a href="travel-packing.html">Read packing page</a></div></article>
+<article class="guide"><img src="assets/card-destinations-bright-45.webp" alt="Coastal destination"><div class="body"><small>Travel Destinations</small><h3>Best Time to Go, Calmly</h3><p>Choose dates with weather, crowds and prices in view.</p><a href="travel-destinations.html">Read destinations page</a></div></article>
+<article class="guide"><img src="assets/card-outfits-45.webp" alt="Travel outfit"><div class="body"><small>Travel Outfits</small><h3>Comfortable Airport Layers</h3><p>Stay warm on the plane and comfortable after landing.</p><a href="travel-outfits.html">Read outfits page</a></div></article>
+</div></div></section>
+<section class="browse"><div class="wrap">
+<div class="section-head"><div class="eyebrow">Browse By Category</div><h2>Find your next step</h2>
+<p class="lead">Four simple paths through trip preparation, from the first plan to the outfit you wear on the plane.</p></div>
+<div class="grid4">
+<article class="card"><div class="photo"><img src="assets/card-packing-45.webp" alt="Travel packing"></div><div class="body"><small>Packing</small><h3>Travel Packing</h3><p>Lists, bags and small essentials.</p><a href="travel-packing.html">Browse packing</a></div></article>
+<article class="card"><div class="photo"><img src="assets/card-planning-45.webp" alt="Trip planning"></div><div class="body"><small>Planning</small><h3>Trip Planning</h3><p>Timing, routes and airports.</p><a href="trip-planning.html">Browse planning</a></div></article>
+<article class="card"><div class="photo"><img src="assets/card-destinations-bright-45.webp" alt="Travel destinations"></div><div class="body"><small>Places</small><h3>Travel Destinations</h3><p>Places worth your time.</p><a href="travel-destinations.html">Browse destinations</a></div></article>
+<article class="card"><div class="photo"><img src="assets/card-outfits-45.webp" alt="Travel outfits"></div><div class="body"><small>Outfits</small><h3>Travel Outfits</h3><p>Layers that travel well.</p><a href="travel-outfits.html">Browse outfits</a></div></article>
+</div></div></section>
+<section class="about"><div class="wrap split">
+<div class="image"><img src="assets/hero-airport-navy.webp" alt="Calm airport morning"></div>
+<div><div class="eyebrow" style="text-align:left">About Chill Traveling</div>
+<h2 style="text-align:left;margin-top:14px">Plan it. Pack it. Wear it. Get there calmly.</h2>
+<p>Guides becoming a calm trip preparation app, module by module.</p><p>Chill Traveling helps you prepare without turning the trip into another job.</p>
+<a class="btn gold" href="https://www.chilltraveling.com/">Visit Chill Traveling</a></div>
+</div></section>
+<section class="promises"><div class="wrap"><div class="eyebrow">How Chill Traveling Works</div><h2>Simple first. Useful always.</h2>
+<div class="promise-grid">
+<div class="promise"><div class="num">01</div><h3>Answers first</h3><p>The clear answer comes before the detail.</p></div>
+<div class="promise"><div class="num">02</div><h3>Checked against sources</h3><p>Important facts are checked before they are shared.</p></div>
+<div class="promise"><div class="num">03</div><h3>Made for real trips</h3><p>Advice stays practical for real bags, real flights and real days.</p></div>
+</div></div></section>
+</main><footer>
+  <div class="wrap">
+    <img class="flogo" src="assets/logo-light-transparent.png" alt="Chill Traveling">
+    <p class="sig">Prepare and take every trip without the stress. Plan it, pack it, wear it, get there calmly.</p>
+    <div class="foot">
+      <div><h3>Guides</h3><a href="https://www.chilltraveling.com/pack/">Travel Packing</a><a href="https://www.chilltraveling.com/plan/">Trip Planning</a></div>
+      <div><h3>Useful Links</h3><a href="https://www.chilltraveling.com/destinations/">Travel Destinations</a><a href="https://www.chilltraveling.com/wear/">Travel Outfits</a></div>
+      <div><h3>Follow</h3><a href="https://www.chilltraveling.com/">Chill Traveling</a><span>chilltravelingg@gmail.com</span></div>
+    </div>
+    <div class="copy">Chill Traveling. Calm Trip Preparation Guides.</div>
+  </div>
+</footer></body></html>
